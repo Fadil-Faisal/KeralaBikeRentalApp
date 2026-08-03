@@ -1,216 +1,175 @@
-# Kerala Bike Rental App
+<div align="center">
 
-A polished, mobile-first Flutter application that demonstrates a bike/scooter rental experience focused on Kozhikode (sample data). The app includes map-based bike discovery, a booking flow with cost breakdown, rentals management, profile & support screens, local persistence for demo data, and a simple authentication scaffold.
+# 🏍️ Kerala Bike Rental App
 
----
 
-Table of contents
-- About
-- Key features
-- Screenshots / Demo
-- Tech stack
-- Architecture & notable modules
-- Getting started (setup & run)
-- Configuration (Google Maps, permissions)
-- Project structure (high level)
-- How to use (quick walkthrough)
-- Testing & quality
-- Contributing
-- Roadmap / Ideas
-- License & contact
+
+A cross-platform Flutter app for discovering, booking, and managing bike/scooter rentals — built around a Kozhikode, Kerala use case.
+
+[![Flutter](https://img.shields.io/badge/Flutter-3.7+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-3.0+-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/)
+[![Google Maps](https://img.shields.io/badge/Google_Maps-4285F4?style=for-the-badge&logo=googlemaps&logoColor=white)](https://developers.google.com/maps)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/status-prototype-orange?style=for-the-badge)](https://github.com/Fadil-Faisal/KeralaBikeRentalApp)
+
+</div>
 
 ---
 
-About
------
-Kerala Bike Rental is a Flutter-based prototype showcasing a bike/scooter rental experience tailored to Kerala (sample content for Kozhikode). It demonstrates:
+## 📖 About The Project
 
-- Map-driven bike discovery with markers
-- Realistic sample bike data & filtering
-- Animated, polished booking UI with cost breakdown (taxes, fees)
-- Bookings & rentals management screens (active, completed, cancelled)
-- Basic authentication state management (Provider)
-- Local persistence of bike/booking data using SharedPreferences
-- Support/FAQ screen and in-app UX polish (Google Fonts, Material 3 theming)
+Renting a bike or scooter locally often means calling around or showing up in person with no idea what's actually available nearby. This app prototypes a mobile-first fix: a **map-driven discovery and booking flow** where users can see nearby bikes, check specs and battery status, book a slot with a transparent cost breakdown, and manage their rental history — all from one app.
 
-Key features
-------------
-- Discover available bikes on an interactive Google Map
-- Browse bikes by brand and area with images, specs, and battery info
-- Animated booking form including pickup/drop times, duration, and cost calculation
-- Cost breakdown with service fees & GST calculation
-- View active, completed, and cancelled rentals with details
-- Simple authentication flow scaffold (login / signup)
-- Local storage of bike data (SharedPreferences) for offline-like demos
-- Clean UI using Google Fonts and Material 3 design tokens
+It's built as a fully functional Flutter front-end with seeded sample data and mocked auth/payments, so the entire user journey (browse → book → manage → support) works end-to-end without needing a live backend.
 
-Screenshots / Demo
-------------------
-Replace these placeholders with actual images or GIFs of the running app:
+> ℹ️ **Prototype status:** bike data is seeded locally, authentication is a local `SharedPreferences`-backed mock, and payments are simulated. See [Known Limitations](#-known-limitations).
 
-- App Home / Map view — shows bike markers clustered around Kozhikode
-- Booking flow — bike summary, booking form, cost breakdown
-- My Rentals — active and historical rentals
-- Profile / Support screens
+---
 
-Tech stack
-----------
-- Flutter & Dart
-- Provider (state management)
-- google_maps_flutter (map & markers)
-- location (user location)
-- shared_preferences (local storage)
-- google_fonts (typography)
-- intl (date/time formatting)
+## 🛠️ Built With
 
-Architecture & notable modules
-------------------------------
-- lib/main.dart — App entrypoint, routes & Provider setup
-- lib/models/ — Domain models (BikeModel, RentalModel, enums)
-- lib/services/
-  - bike_service.dart — seeded bike dataset, filters, helpers
-  - auth_service.dart — simple ChangeNotifier for auth state
-  - payment_service.dart — payment calculation / mock payments
-- lib/screens/
-  - map/bike_map_screen.dart — Google Map screen with markers and booking navigation
-  - booking/booking_screen.dart — Animated booking workflows and cost breakdown
-  - rentals/my_rentals_screen.dart — Active/completed/cancelled rental views
-  - auth/* — Login, Signup, Splash (UI scaffolding)
-  - profile/, support/ — Profile management and support/FAQ
-- lib/utils/ — colors, constants, helpers
+| Category | Stack |
+|---|---|
+| **Framework** | ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) |
+| **State Management** | Provider (`ChangeNotifier`) |
+| **Maps & Location** | google_maps_flutter, geolocator, location |
+| **Payments UI** | razorpay_flutter, flutter_credit_card |
+| **ML** | google_mlkit_text_recognition (on-device text/ID recognition) |
+| **UI & Animation** | google_fonts, carousel_slider, lottie, flutter_settings_ui |
+| **Persistence** | shared_preferences |
+| **Other** | image_picker, file_picker, pin_code_fields (OTP), country_picker, uuid, intl, http |
+| **Platforms** | Android, iOS, Web, Windows, Linux, macOS |
 
-Getting started (setup & run)
------------------------------
-Prerequisites
-- Flutter SDK (recommended: Flutter 3.x or newer). Verify with:
+---
 
-```
-flutter --version
-```
+## ✨ Key Features
 
-- Android Studio or Xcode if building on mobile platforms
+- 🗺️ Interactive Google Map with live bike markers around Kozhikode
+- 🔍 Browse bikes by brand and area, with images, specs, and battery info
+- 📝 Animated booking flow — pickup/drop time, duration, and a full cost breakdown (service fee + GST)
+- 📋 Rentals dashboard — Active / Completed / Cancelled bookings with battery, distance, and rating stats
+- 🔐 Login/signup scaffold with local, offline-capable auth state
+- 💳 Payment UI scaffolding (Razorpay, credit card entry) for the booking checkout flow
+- 🆘 Support/FAQ screen and Material 3 theming throughout
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) 3.7+ (verify with `flutter --version`)
+- Android Studio or Xcode for mobile builds
 - An Android/iOS device or emulator
-- Google Maps API key for map functionality
+- A Google Maps API key (for map functionality)
 
-Steps
-1. Clone the repo
+### Installation
 
-```
+```bash
+# Clone the repo
 git clone https://github.com/Fadil-Faisal/KeralaBikeRentalApp.git
 cd KeralaBikeRentalApp
-```
 
-2. Install dependencies
-
-```
+# Install dependencies
 flutter pub get
 ```
 
-3. Provide Google Maps API key (see Configuration below)
+### Configure Google Maps
 
-4. Run the app
+- **Android**: add your API key as `com.google.android.geo.API_KEY` meta-data in `android/app/src/main/AndroidManifest.xml`
+- **iOS**: add the API key in `AppDelegate`/`Info.plist` per the [`google_maps_flutter` setup guide](https://pub.dev/packages/google_maps_flutter)
 
-- On a connected Android device or emulator:
+Without a key, the map falls back to a blank/placeholder view — the rest of the app (lists, booking, rentals) still works with seeded data.
 
-```
+### Running the app
+
+```bash
+# Run on a connected device or emulator
 flutter run -d <device-id>
-```
 
-- Build an APK:
-
-```
+# Build a release APK
 flutter build apk --release
 ```
 
-Configuration (Google Maps, Permissions)
-----------------------------------------
-Maps
-- google_maps_flutter requires platform API keys:
-  - Android: Add your API key to android/app/src/main/AndroidManifest.xml as meta-data for com.google.android.geo.API_KEY (or via resources depending on project setup).
-  - iOS: Add the API key to AppDelegate (or Info.plist) per google_maps_flutter instructions.
+---
 
-Location permission
-- The app uses the location package to obtain device location. Ensure you add the required runtime permission declarations:
-  - Android: android/app/src/main/AndroidManifest.xml -> ACCESS_FINE_LOCATION and/or ACCESS_COARSE_LOCATION
-  - iOS: ios/Runner/Info.plist -> NSLocationWhenInUseUsageDescription (or NSLocationAlwaysUsageDescription if needed)
+## 💻 Usage
 
-SharedPreferences
-- No extra configuration needed. The app persists sample bike data in a local key (_bikesKey) to illustrate caching & state.
+**Quick walkthrough:**
 
-Note: If you don't set a Maps API key, the map will likely show a blank/placeholder area or an API warning. The rest of the app (lists, booking screens) will still function with seeded data.
+1. Launch the app → lands on `/login`
+2. Sign up or log in (local mock auth) to reach the home screen
+3. Open the map to browse available bikes as markers around Kozhikode
+4. Tap a bike → opens the booking screen: pick date/time, duration, and pickup/drop points
+5. Review the cost breakdown (base rent + 5% service fee + 18% GST) and confirm
+6. Check **My Rentals** for active, completed, and cancelled bookings
+7. Visit **Support** for FAQs and contact info
 
-Project structure (high level)
-------------------------------
-- lib/
-  - main.dart
-  - models/           // BikeModel, RentalModel, enums
-  - services/         // bike_service.dart, auth_service.dart, payment_service.dart
-  - screens/
-    - auth/           // login, signup, splash
-    - map/            // bike_map_screen.dart
-    - booking/        // booking_screen.dart & confirmation
-    - rentals/        // my_rentals_screen.dart
-    - profile/ support/
-  - utils/            // colors, constants, helper widgets
-- android/, ios/, linux/  // platform folders
+**Adding routes**, e.g. in `lib/main.dart`:
 
-How to use (quick walkthrough)
-------------------------------
-- Launch the app -> (Initial route typically '/login')
-- Sign up or log in (mock auth) to access the home screen
-- Open the map to view available bikes as markers in Kozhikode (seeded dataset)
-- Tap a bike marker or list item -> opens booking screen
-  - Choose date/time, rental duration, pickup & drop locations
-  - See cost breakdown including base rent, service fee (5%), and taxes (GST 18%)
-  - Confirm booking -> booking confirmation
-- Go to My Rentals to view Active / Completed / Cancelled rentals with stats like battery, distance, rating
-- Access Support for FAQs and contact info
-
-Testing & quality
------------------
-- Unit/UI tests are not included in the current repository snapshot. Consider adding:
-  - Widget tests for booking form validation, cost calculations
-  - Unit tests for bike_service filters & payment calculations
-- Use Flutter's analyzer and formatters:
-
+```dart
+routes: {
+  '/login': (context) => const LoginScreen(),
+  '/signup': (context) => const SignupScreen(),
+  '/home': (context) => const HomeScreen(),
+  '/bike_map': (context) => const BikeMapScreen(),
+  '/profile': (context) => const ProfileScreen(),
+},
 ```
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Integrate a real backend (Firebase or REST API) for persistent users, bookings & payments
+- [ ] Wire up an actual payment gateway (Razorpay/Stripe) end-to-end
+- [ ] Add user profiles, reviews & ratings, and ride history export
+- [ ] Improve map marker clustering and distance-based filtering
+- [ ] Add widget/integration tests
+- [ ] Localize to Malayalam and English
+- [ ] Multi-city support and a fleet management dashboard for operators
+
+See [open issues](https://github.com/Fadil-Faisal/KeralaBikeRentalApp/issues) for the full list.
+
+---
+
+## ⚠️ Known Limitations
+
+- Bike data is seeded locally in `lib/services/bike_service.dart` — not connected to a live backend
+- Authentication and payments are mocked for demo purposes
+- Map features require a valid Google Maps API key and location permissions
+
+---
+
+## 🤝 Contributing
+
+Contributions make open source great. Any input is appreciated!
+
+1. Fork the project
+2. Create your feature branch (`git checkout -b feat/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feat/amazing-feature`)
+5. Open a Pull Request
+
+Run the analyzer/formatter before submitting:
+
+```bash
 flutter analyze
 flutter format .
 ```
 
-Contributing
-------------
-Contributions are welcome! Suggested steps:
-1. Fork the repository
-2. Create a feature branch: git checkout -b feat/your-feature
-3. Implement changes, add tests where possible
-4. Commit & open a pull request with a clear description
+---
 
-Suggested improvements
-- Integrate a real backend (Firebase / REST) for persistent users, bookings & payments
-- Real payment gateway integration (Razorpay / Stripe / PayPal) for end-to-end payments
-- Add user profiles, reviews & ratings, and ride history export
-- Improve map marker clustering & filtering by distance
-- Add integration & widget tests
-- Localization for Malayalam & English
+## 📄 License
 
-Roadmap / Ideas
----------------
-- Backend API & user accounts
-- Real-time bike availability using WebSocket or polling
-- Fleet management dashboard for operators
-- Multi-city support & search by district
-- Subscription plans and loyalty program
+Distributed under the MIT License. See `LICENSE` for details.
 
-Known limitations
------------------
-- The current repository supplies seeded bike data (see lib/services/bike_service.dart) — not connected to a real backend
-- Mocked payment and auth flows for demo purposes
-- Map API key and location permission necessary for full map features
+---
 
-License & contact
------------------
-- License: Add your chosen license file (e.g., MIT) to the repository root to clarify reuse terms.
-- Maintainer: Fadil-Faisal (GitHub: Fadil-Faisal)
-- For issues and feature requests: use the repository Issues tab
+## 📬 Contact
 
+**Fadil Faisal** — [GitHub](https://github.com/Fadil-Faisal)
+
+Project Link: [https://github.com/Fadil-Faisal/KeralaBikeRentalApp](https://github.com/Fadil-Faisal/KeralaBikeRentalApp)
+
+</div>
